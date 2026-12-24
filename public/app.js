@@ -90,6 +90,51 @@ addEventListener('pageshow',e=>{if(e.persisted)finishLoading();});
 const desktopNav=document.querySelector('.desktop-nav');
 const liquid=desktopNav?.querySelector('.nav-liquid');
 const navItems=desktopNav?[...desktopNav.querySelectorAll('[data-nav]')]:[];
+const dock=document.querySelector('.app-nav');
+const dockIndicator=dock?.querySelector('.dock-indicator');
+const dockItems=dock?[...dock.querySelectorAll('[data-nav]')]:[];
+function moveDock(key){
+  if(!dock||!dockIndicator)return;
+  const item=dockItems.find(link=>link.dataset.nav===key);
+  // The central booking action has its own raised highlight. Reviews, FAQs and actions are not dock tabs.
+  if(!item||key==='booking'){
+    dock.classList.remove('dock-ready');
+    return;
+  }
+  const dockRect=dock.getBoundingClientRect(), rect=item.getBoundingClientRect();
+  if(!dockRect.width||!rect.width){dock.classList.remove('dock-ready');return;}
+  const gap=2;
+  dockIndicator.style.transform='translate3d('+(rect.left-dockRect.left-dock.clientLeft+gap)+'px,'+(rect.top-dockRect.top-dock.clientTop+gap)+'px,0)';
+  dockIndicator.style.width=Math.max(0,rect.width-gap*2)+'px';
+  dockIndicator.style.height=Math.max(0,rect.height-gap*2)+'px';
+  dock.classList.add('dock-ready');
+}
+let dockIntent=null, dockTimer;
+function setDockActive(key){
+  const actual=dockItems.some(item=>item.dataset.nav===key)?key:
+    document.body.dataset.page==='home'?'home':null;
+  dockItems.forEach(item=>{
+    if(item.dataset.nav===actual)item.setAttribute('aria-current','location');
+    else item.removeAttribute('aria-current');
+  });
+  moveDock(actual);
+}
+function syncDock(key){setDockActive(dockIntent||key);}
+function clearDockIntent(){
+  dockIntent=null;
+  clearTimeout(dockTimer);
+  setDockActive(currentSection);
+}
+dockItems.forEach(item=>item.addEventListener('click',()=>{
+  // On the homepage, keep the destination selected during the native anchor scroll.
+  if(document.body.dataset.page!=='home'||!item.getAttribute('href')?.startsWith('#'))return;
+  dockIntent=item.dataset.nav;
+  clearTimeout(dockTimer);
+  setDockActive(dockIntent);
+  dockTimer=setTimeout(clearDockIntent,850);
+}));
+addEventListener('touchmove',()=>{if(dockIntent)clearDockIntent();},{passive:true});
+addEventListener('wheel',()=>{if(dockIntent)clearDockIntent();},{passive:true});
 let currentSection='home', previewItem=null;
 function moveLiquid(item){
   if(!desktopNav||!liquid||!item)return;
@@ -114,6 +159,7 @@ function highlight(key){
   });
   desktopToggle?.classList.toggle('active',key==='fleet'||key==='booking');
   if(!previewItem)moveLiquid(activeItem());
+  syncDock(key);
 }
 function navByLocation(){
   const hash=location.hash.slice(1);
@@ -148,7 +194,8 @@ addEventListener('scroll',navByScroll,{passive:true});
 addEventListener('resize',()=>{
   if(innerWidth>1050&&sheet?.open)sheet.close();
   moveLiquid(previewItem||activeItem());
+  syncDock(currentSection);
   navByScroll();
 });
-if(document.fonts?.ready)document.fonts.ready.then(()=>moveLiquid(previewItem||activeItem()));
+if(document.fonts?.ready)document.fonts.ready.then(()=>{moveLiquid(previewItem||activeItem());syncDock(currentSection);});
 navByLocation();navByScroll();
