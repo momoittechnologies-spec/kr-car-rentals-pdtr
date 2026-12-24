@@ -185,3 +185,8 @@ footer { background: #181818; color: #fff }
 @media(min-width: 1101px) { .hero-copy p { max-width: 91% } }
 .btn,.fleet-arrow { background-color: #dd4000 }
 .btn:hover { background-color: #c73a00 }
+/* Keep hero copy clear of the diagonal image edge across desktop widths. */
+@media(min-width:801px) {
+  .hero-copy { margin-left: clamp(32px,3.8vw,90px) }
+  .hero-copy p { max-width: 82% }
+}
