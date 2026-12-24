@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KR Car Rentals Proddatur | Self-drive cars, Tempo Travellers & Mini Buses</title>
+<meta name="description" content="Request a self-drive car, car with driver, Tempo Traveller or mini bus in Proddatur. Call KR Car Rentals on 099126 88125, open 24/7 on Korrapadu Road.">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="phone" viewBox="0 0 24 24"><path d="M4 3h4l2 5-3 2q2 5 7 7l2-3 5 2v4q0 2-4 1Q4 18 3 6q0-3 1-3Z"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M4 17a10 10 0 1 1 3 3l-5 2Z"/><use href="#phone" transform="translate(5.6 5.5) scale(.54)" fill="currentColor"/></symbol>
+<symbol id="car" viewBox="0 0 24 24"><path d="m4 11 2-6h12l2 6M2 17v-5l2-1h16l2 1v5H2Zm2 0v3m16-3v3M5 14h2m10 0h2"/></symbol>
+<symbol id="date" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol>
+</svg>
+<header id="home"><div class="wrap bar">
+<a href="#home"><img width="208" src="logo.svg" alt="KR Car Rentals Proddatur"></a>
+<nav id="links"><a href="#home">Home</a><a href="#fleet">Our Fleet</a><a href="#about">About Us</a><a href="#faq">FAQs</a><a href="#contact">Contact</a></nav>
+<a class="btn" aria-label="Call 099126 88125" href="tel:+919912688125"><svg><use href="#phone"/></svg><span>099126 88125</span></a>
+<button id="menu" aria-controls="links" aria-expanded="false" aria-label="Toggle navigation"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+<div class="eyebrow"><svg><use href="#pin"/></svg>Proddatur, Andhra Pradesh</div>
+<h1>Your journey.<br><em>Your way.</em></h1>
+<p>Self-drive cars, chauffeur-driven rides, Tempo Travellers and mini buses. Available 24/7 in Proddatur.</p>
+<div class="actions"><a class="btn" href="#fleet">Explore Fleet <svg><use href="#arrow"/></svg></a><a class="btn outline" href="https://wa.me/919912688125"><svg><use href="#chat"/></svg>WhatsApp Us</a></div>
+<a class="rating" href="https://www.google.com/search?kgmid=%2Fg%2F11z0pff_nr"><b>★★★★★</b> <strong>5.0</strong> <span>34 Google reviews</span></a>
+</div></section>
+<form id="booking" class="wrap">
+<label><svg><use href="#car"/></svg>Rental type<select id="rental"><option>Self-drive car</option><option>Car with driver</option><option>Tempo Traveller</option><option>Mini bus</option></select></label>
+<label><svg><use href="#pin"/></svg>Pickup location<input required id="place" value="Proddatur" maxlength="120" pattern=".*\S.*"></label>
+<label><svg><use href="#date"/></svg>Pickup date<input required type="date" id="pickup"></label>
+<label><svg><use href="#date"/></svg>Return date<input required type="date" id="drop"></label>
+<button class="btn"><svg><use href="#chat"/></svg>Check Availability</button>
+</form>
+<section class="wrap block" id="fleet"><div class="tag">Our fleet</div><h2>Choose your ride</h2>
+<div class="grid"></div>
+<small>Vehicles shown are illustrative. Confirm the model, seating and price with KR on WhatsApp.</small></section>
+<section id="about"><div class="wrap block split"><div><div class="tag">About KR</div><h2>Based in Proddatur.<br>Open around the clock.</h2></div>
+<p>Pick up a self-drive car on Korrapadu Road or leave the driving to us. For weddings, family outings and group trips, tell us how many people are travelling and where you’re headed. We’ll help you choose between a car, Tempo Traveller and mini bus.</p></div></section>
+<section id="faq" class="wrap block split"><div><div class="tag">FAQs</div><h2>Before you book</h2></div><div>
+<details><summary>How do I confirm a booking?</summary>Choose your rental type, pickup location and dates. Tap Check Availability and send the prepared WhatsApp message. Your booking is confirmed only when KR replies with confirmation.</details>
+<details><summary>Can I rent a car without a driver?</summary>Yes. Choose a self-drive car and ask the team about the documents and deposit required for your dates.</details>
+<details><summary>How much will my trip cost?</summary>Share your dates, destination and vehicle choice for a quote. Ask which fuel, toll and driver charges are included.</details>
+<details><summary>Where can I park?</summary>Free parking is available at our Korrapadu Road location in APHB Colony.</details></div></section>
+</main>
+<footer id="contact"><div class="wrap"><div class="foot"><img width="210" src="logo.svg" alt="KR Car Rentals Proddatur"><a href="https://www.google.com/maps/search/?api=1&query=KR+Car+Rentals+Korrapadu+Road+Proddatur">Korrapadu Rd, APHB Colony, Proddatur<br>Andhra Pradesh 516360 ↗</a><div><a href="tel:+919912688125">099126 88125</a> · <a href="https://wa.me/919912688125">WhatsApp ↗</a><br>Open 24 hours, every day</div></div>
+<div class="credit">Exclusively developed by <strong>MOMO IT TECHNOLOGIES</strong></div></div></footer>
+<script>
+const find = id => document.getElementById(id)
+const menu = find('menu'), rental = find('rental'), pickup = find('pickup'), drop = find('drop')
+function toggle(open){
+  menu.setAttribute('aria-expanded',open)
+  find('links').classList.toggle('open',open)
+}
+menu.onclick = () => toggle(menu.getAttribute('aria-expanded') !== 'true')
+document.addEventListener('click', e => {if(!menu.contains(e.target)) toggle(false)})
+document.addEventListener('keydown', e => {if(e.key==='Escape') toggle(false)})
+Array.from(rental.options).forEach((item,i)=>{
+  const card=document.createElement('button')
+  card.innerHTML='<img src="ride'+i+'.webp" alt=""><span>'+item.text+'<svg><use href="#arrow"/></svg></span>'
+  card.onclick=()=>{
+    rental.selectedIndex=i
+    find('booking').scrollIntoView({block:'center'})
+    rental.focus({preventScroll:true})
+  }
+  document.querySelector('.grid').append(card)
+})
+function dates(){
+  pickup.min=new Date(Date.now()+19800000).toISOString().slice(0,10)
+  drop.min=pickup.value || pickup.min
+  if(drop.value<drop.min) drop.value=''
+}
+dates()
+pickup.oninput=dates
+find('booking').onsubmit=e=>{
+  e.preventDefault()
+  const message='Hello KR Car Rentals! Please confirm availability and price for a '+rental.value+' from '+find('place').value.trim()+' on '+pickup.value+', returning '+drop.value+'.'
+  location.href='https://wa.me/919912688125?text='+encodeURIComponent(message)
+}
+</script>
+</body></html>
