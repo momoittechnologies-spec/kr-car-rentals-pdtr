@@ -108,7 +108,7 @@ p,summary{font-size:16px}
 .credit{line-height:1.8}
 }
 @media(max-width:370px){
-.bar span,.actions svg{display:none}
+.bar .btn span,.actions svg{display:none}
 .actions .btn{flex:1;padding:0}
 .grid{grid-template-columns:1fr}
 }
@@ -125,3 +125,16 @@ p,summary{font-size:16px}
 .hero{background-image:linear-gradient(to top,transparent 48vw,#091525 69vw),url(hero.webp);background-position:center bottom,95% bottom;background-size:100% 100%,166% auto}
 }
 @media(min-width:1600px){.hero{padding-top:7vw;padding-bottom:9vw}}
+/* Frame the original square artwork without its outer whitespace. */
+.brand{display:block;overflow:hidden;background:white;width:116px;aspect-ratio:1150/690}
+.brand img{width:109.044%;max-width:none;transform:translate(-4.78%,-25.75%)}
+footer .brand{width:164px;border:8px solid white;border-radius:10px;box-sizing:content-box}
+header{background:white;color:var(--ink)}
+.bar .btn{background:#f74400;color:#101010}
+.bar .btn:hover{background:#ff692e}
+nav a:first-child,nav a:hover{color:#b93400}
+nav a:first-child:after{background:#f74400}
+@media(max-width:960px){
+.bar .brand{width:100px}
+nav.open{background:white;box-shadow:0 12px 22px #09152524}
+}
