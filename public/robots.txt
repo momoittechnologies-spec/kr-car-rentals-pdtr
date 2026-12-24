@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kr-car-rentals-pdtr.momoit-technologies.workers.dev/sitemap.xml
