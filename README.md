@@ -41,7 +41,7 @@ The experience combines pure-red branding, modern typography, responsive navigat
 - **Booking enquiries** — rental selection, pickup location, destination, dates and passenger details formatted into a WhatsApp message.
 - **Local discovery** — service-specific landing pages, practical trip ideas, FAQs, Google review highlights and an embedded Google Maps contact page.
 - **Search readiness** — unique page metadata, canonical URLs, Open Graph tags, business and service JSON-LD, XML sitemap and robots.txt.
-- **Lightweight delivery** — static HTML, CSS and JavaScript, optimised WebP photography and a web app manifest.
+- **Lightweight delivery** — static HTML, CSS and JavaScript, optimised WebP photography, an authentic KR Tempo Traveller photograph and a web app manifest.
 
 ## Technology stack
 

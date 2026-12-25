@@ -575,3 +575,16 @@ h3{line-height:1.25;letter-spacing:-.028em}
 @media(prefers-reduced-motion:reduce){
   .app-nav .dock-indicator,.app-nav .app-tab{transition:none!important}
 }
+
+/* Actual fleet photograph: retain the original, uncropped vehicle on its
+   dedicated service page; move the number-plate cover with the photo. */
+.actual-fleet-photo{position:relative;display:block;width:100%;aspect-ratio:680/382;overflow:hidden}
+.actual-fleet-photo img{display:block;width:100%;height:100%;object-fit:fill}
+.actual-fleet-photo .plate-cover{position:absolute;inset:0;background:linear-gradient(110deg,#d99d20,#edb536 45%,#dba12c);clip-path:polygon(24.05% 73.95%,32.7% 77.05%,32.7% 82.1%,24.05% 79.05%);pointer-events:none}
+.card-image .actual-fleet-photo{height:100%;width:auto;max-width:none;position:absolute;left:50%;top:0;transform:translateX(-50%);transition:transform .35s}
+.card-image .actual-fleet-photo img{transform:none}
+.card-image:hover .actual-fleet-photo{transform:translateX(-50%) scale(1.045)}
+.service-hero figure .actual-fleet-photo{border-radius:20px}
+.service-hero figure .actual-fleet-photo img{border-radius:0;height:100%}
+@media(max-width:700px){.service-hero figure .actual-fleet-photo{border-radius:16px}}
+@media(prefers-reduced-motion:reduce){.card-image .actual-fleet-photo{transition:none}.card-image:hover .actual-fleet-photo{transform:translateX(-50%)}}
