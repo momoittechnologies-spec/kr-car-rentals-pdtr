@@ -164,7 +164,7 @@ function highlight(key){
 function navByLocation(){
   const hash=location.hash.slice(1);
   const page=document.body.dataset.page;
-  highlight(page==='service'?'fleet':page==='contact'?'contact':(['fleet','booking','trips','reviews','faq','contact'].includes(hash)?hash:'home'));
+  highlight(page==='service'?'fleet':page==='contact'?'contact':page==='routes'?'trips':(['fleet','booking','trips','reviews','faq','contact'].includes(hash)?hash:'home'));
 }
 let navTick=false;
 function navByScroll(){

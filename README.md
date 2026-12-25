@@ -39,7 +39,7 @@ The experience combines pure-red branding, modern typography, responsive navigat
 - **Mobile-first experience** — responsive layouts, floating mobile navigation dock and a prominent booking action.
 - **Brand identity** — KR monogram, animated page loader, pure-red colour palette and self-hosted Manrope and DM Sans fonts.
 - **Booking enquiries** — rental selection, pickup location, destination, dates and passenger details formatted into a WhatsApp message.
-- **Local discovery** — service-specific landing pages, practical trip ideas, FAQs, Google review highlights and an embedded Google Maps contact page.
+- **Local discovery** — service-specific landing pages, a dedicated route guide covering nearby destinations, pilgrimages and long-distance journeys, FAQs, Google review highlights and an embedded Google Maps contact page.
 - **Search readiness** — unique page metadata, canonical URLs, Open Graph tags, business and service JSON-LD, XML sitemap and robots.txt.
 - **Lightweight delivery** — static HTML, CSS and JavaScript, optimised WebP photography, an authentic KR Tempo Traveller photograph and a web app manifest.
 
@@ -74,6 +74,7 @@ No backend, database or payment gateway is required for the current website.
 │   ├── car-with-driver-proddatur/
 │   ├── tempo-traveller-rental-proddatur/
 │   ├── mini-bus-rental-proddatur/
+│   ├── routes-from-proddatur/          # Travel and destination guide
 │   ├── contact/
 │   ├── robots.txt
 │   └── sitemap.xml
