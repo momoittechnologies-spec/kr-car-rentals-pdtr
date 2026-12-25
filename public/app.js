@@ -81,7 +81,7 @@ if(form) {
     rental.focus({preventScroll:true});
   }));
 }
-get('year').textContent = new Date().getFullYear();
+
 
 // Show the brand entrance briefly on each new page, without blocking slow connections.
 const finishLoading=()=>document.documentElement.classList.remove('js-loading');
