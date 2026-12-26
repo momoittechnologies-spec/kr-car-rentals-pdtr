@@ -51,10 +51,14 @@ function updateCapacity(requested) {
   if (!capacity || !rental) return;
   const current = requested ?? capacity.value;
   const car = rental.value === 'Self-drive car' || rental.value === 'Car with driver';
-  const options = car ? [['','Any suitable car'],['5-seater','5-seater'],['7-seater','7-seater']] :
-    rental.value === 'Tempo Traveller' ? [['12-seater','12-seater']] : [['','Confirm with KR']];
+  const tempo = rental.value === 'Tempo Traveller';
+  const options = car ? [['','Not sure / ask KR'],['5-seater','5-seater'],['7-seater','7-seater']] :
+    tempo ? [['12-seater','12-seater']] :
+    rental.value === 'Mini bus' ? [['','KR will confirm seating']] : [['','Choose rental type first']];
   capacity.replaceChildren(...options.map(([value,label])=>new Option(label,value)));
   capacity.value = options.some(([value])=>value===current) ? current : options[0][0];
+  // Seating becomes available only for a chosen rental with defined seat categories.
+  capacity.disabled = !car && !tempo;
 }
 // Accept local Indian mobile numbers and explicit international country codes.
 function normalizeMobile(value) {
@@ -96,7 +100,7 @@ if(form) {
     e.preventDefault();
     dateLimits();
     const phone = validateMobile();
-    if(!form.reportValidity() || !phone)return;
+    if(!form.reportValidity() || !rental.value || !phone)return;
     const name = customerName.value.trim().replace(/\s+/g,' ');
     const count = get('passengers').value;
     const dateFormat = new Intl.DateTimeFormat('en-IN', { day:'2-digit', month:'short', year:'numeric', timeZone:'UTC' });

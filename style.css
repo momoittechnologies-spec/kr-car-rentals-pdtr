@@ -759,3 +759,11 @@ h3{line-height:1.25;letter-spacing:-.028em}
 @media(max-width:900px){.destination-card-body{padding:18px}}
 @media(max-width:640px){.route-photo-card{padding:0;border-radius:16px}.destination-card-body{padding:17px}.destination-card-body>p{font-size:14px;margin-bottom:14px}.destination-photo figcaption{font-size:11px;padding:23px 12px 9px}.destination-card-body .route-card-top{margin-bottom:10px}}
 @media(prefers-reduced-motion:reduce){.route-photo-card{transition:none}}
+
+/* Ask the customer to choose a rental explicitly; keep related seating controls easy to read. */
+.booking-required-note{font-size:12px;color:#626262;margin:-6px 0 14px;line-height:1.45}
+.booking-required-note span{font-weight:800;color:#c90000}
+.booking-trip select:required:invalid{color:#626262}
+.booking-trip select:disabled{background:#f1f1ef;border-color:#dededb;color:#666;opacity:1;cursor:not-allowed}
+.booking-trip select option{color:#171717}
+@media(max-width:640px){.booking-choice{grid-column:1/-1}.booking-required-note{font-size:12px;margin:-5px 0 12px}}
