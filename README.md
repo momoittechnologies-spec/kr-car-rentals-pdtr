@@ -29,16 +29,16 @@ The experience combines pure-red branding, modern typography, responsive navigat
 
 | Service | Description |
 | --- | --- |
-| [Self-drive cars](https://kr-car-rentals-pdtr.momoit-technologies.workers.dev/self-drive-car-rental-proddatur/) | Flexible rentals for customers who prefer to drive themselves. |
-| [Cars with driver](https://kr-car-rentals-pdtr.momoit-technologies.workers.dev/car-with-driver-proddatur/) | Chauffeur-driven travel for local and outstation journeys. |
-| [Tempo Travellers](https://kr-car-rentals-pdtr.momoit-technologies.workers.dev/tempo-traveller-rental-proddatur/) | Group transport for family trips, tours and events. |
+| [Self-drive cars](https://kr-car-rentals-pdtr.momoit-technologies.workers.dev/self-drive-car-rental-proddatur/) | **Primary service:** 5-seater and 7-seater self-drive car enquiries. |
+| [Cars with driver](https://kr-car-rentals-pdtr.momoit-technologies.workers.dev/car-with-driver-proddatur/) | 5-seater and 7-seater chauffeur-driven car enquiries for local and outstation journeys. |
+| [12-seater Tempo Traveller](https://kr-car-rentals-pdtr.momoit-technologies.workers.dev/tempo-traveller-rental-proddatur/) | 12-seater category for group travel, family trips, tours and events. |
 | [Mini buses](https://kr-car-rentals-pdtr.momoit-technologies.workers.dev/mini-bus-rental-proddatur/) | Group travel enquiries for larger gatherings and organised trips. |
 
 ## Key features
 
 - **Mobile-first experience** — responsive layouts, floating mobile navigation dock and a prominent booking action.
 - **Brand identity** — KR monogram, animated page loader, pure-red colour palette and self-hosted Manrope and DM Sans fonts.
-- **Booking enquiries** — rental selection, pickup location, destination, dates and passenger details formatted into a WhatsApp message.
+- **Booking enquiries** — rental selection, compatible vehicle seating (5, 7 or 12 seater), pickup location, destination, dates and passenger details formatted into a WhatsApp message.
 - **Local discovery** — service-specific landing pages, a dedicated route guide covering nearby destinations, pilgrimages and long-distance journeys, FAQs, Google review highlights and an embedded Google Maps contact page.
 - **Search readiness** — unique page metadata, canonical URLs, Open Graph tags, business and service JSON-LD, XML sitemap and robots.txt.
 - **Lightweight delivery** — static HTML, CSS and JavaScript, optimised WebP photography, an authentic KR Tempo Traveller photograph and a web app manifest.

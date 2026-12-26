@@ -40,20 +40,31 @@ get('fleet-prev')?.addEventListener('click', () => scrollFleet(-1));
 get('fleet-next')?.addEventListener('click', () => scrollFleet(1));
 fleet?.addEventListener('scroll', fleetButtons,{passive:true});
 addEventListener('resize', fleetButtons); fleetButtons();
-const form = get('booking-form'), rental = get('rental'), pickup = get('pickup'), drop = get('drop'), dest = get('destination');
+const form = get('booking-form'), rental = get('rental'), pickup = get('pickup'), drop = get('drop'), dest = get('destination'), capacity = get('capacity');
 function dateLimits() {
   if (!pickup || !drop) return;
   pickup.min = new Date(Date.now()+19800000).toISOString().slice(0,10);
   drop.min = pickup.value || pickup.min;
   if (drop.value && drop.value < drop.min) drop.value = '';
 }
-function preset(r,d) {
+function updateCapacity(requested) {
+  if (!capacity || !rental) return;
+  const current = requested ?? capacity.value;
+  const car = rental.value === 'Self-drive car' || rental.value === 'Car with driver';
+  const options = car ? [['','Any suitable car'],['5-seater','5-seater'],['7-seater','7-seater']] :
+    rental.value === 'Tempo Traveller' ? [['12-seater','12-seater']] : [['','Confirm with KR']];
+  capacity.replaceChildren(...options.map(([value,label])=>new Option(label,value)));
+  capacity.value = options.some(([value])=>value===current) ? current : options[0][0];
+}
+function preset(r,d,c) {
   if(r && rental && [...rental.options].some(option => option.value === r)) rental.value = r;
   if(d && dest) dest.value = d.slice(0,120);
+  updateCapacity(c);
 }
 if(form) {
   const qs = new URLSearchParams(location.search);
-  preset(qs.get('rental'),qs.get('destination'));
+  preset(qs.get('rental'),qs.get('destination'),qs.get('capacity'));
+  rental.addEventListener('change',()=>updateCapacity());
   dateLimits();
   pickup.addEventListener('input',dateLimits);
   form.addEventListener('submit',e=>{
@@ -64,6 +75,7 @@ if(form) {
     const msg = [
       'Hello KR Car Rentals! Please share availability and a quote.',
       'Rental: '+rental.value,
+      'Vehicle seating: '+(capacity?.value || 'Please recommend a suitable vehicle'),
       'Pickup: '+get('place').value.trim(),
       'Destination: '+dest.value.trim(),
       'Pickup date: '+pickup.value,
@@ -73,9 +85,9 @@ if(form) {
     ].filter(Boolean).join('\n');
     location.href='https://wa.me/919912688125?text='+encodeURIComponent(msg);
   });
-  document.querySelectorAll('[data-rental],[data-destination]').forEach(a=>a.addEventListener('click',e=>{
+  document.querySelectorAll('[data-rental],[data-destination],[data-capacity]').forEach(a=>a.addEventListener('click',e=>{
     e.preventDefault();
-    preset(a.dataset.rental,a.dataset.destination);
+    preset(a.dataset.rental,a.dataset.destination,a.dataset.capacity || (a.dataset.rental ? '' : undefined));
     location.hash='booking';
     get('booking').scrollIntoView({block:'start'});
     rental.focus({preventScroll:true});
