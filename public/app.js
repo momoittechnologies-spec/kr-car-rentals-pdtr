@@ -106,22 +106,25 @@ if(form) {
     const dateFormat = new Intl.DateTimeFormat('en-IN', { day:'2-digit', month:'short', year:'numeric', timeZone:'UTC' });
     const displayDate = value => dateFormat.format(new Date(value+'T00:00:00Z'));
     const msg = [
-      'Thank you for contacting *KR Car Rentals* in Proddatur, Kadapa.',
-      '*Booking Enquiry*',
-      ['*Customer Details*',
-       'Name: '+name,
-       'Mobile: '+phone].join('\n'),
-      ['*Journey Details*',
-       'Rental type: '+rental.value,
-       'Vehicle seating: '+(capacity?.value || 'Please recommend a suitable vehicle'),
-       'Pickup location: '+get('place').value.trim(),
-       'Destination: '+dest.value.trim(),
-       'Pickup date: '+displayDate(pickup.value),
-       'Return date: '+displayDate(drop.value),
-       count?'Passengers: '+count:''].filter(Boolean).join('\n'),
-      '_Availability and final pricing to be confirmed by KR Car Rentals._',
-      ['Contact: +91 *99126 88125*',
-       'We are happy to help you. Thank you for choosing us!'].join('\n')
+      '🙏 Thank you for contacting *KR Car Rentals* in Proddatur, Kadapa!',
+      ['🚘 *NEW BOOKING ENQUIRY*','───────────────'].join('\n'),
+      ['👤 *Customer Details*',
+       '• *Name:* '+name,
+       '• *Mobile:* '+phone].join('\n'),
+      ['🚗 *Rental Details*',
+       '• *Rental type:* '+rental.value,
+       '• *Vehicle seating:* '+(capacity?.value || 'Please recommend a suitable vehicle'),
+       count?'• *Passengers:* '+count:''].filter(Boolean).join('\n'),
+      ['📍 *Journey Details*',
+       '• *Pickup location:* '+get('place').value.trim(),
+       '• *Destination:* '+dest.value.trim(),
+       '• *Pickup date:* '+displayDate(pickup.value),
+       '• *Return date:* '+displayDate(drop.value)].join('\n'),
+      'ℹ️ _Availability and final pricing will be confirmed by KR Car Rentals._',
+      ['───────────────',
+       '📞 *Contact:* +91 *99126 88125*',
+       'We are happy to help you.',
+       '*Thank you for choosing us!*'].join('\n')
     ].join('\n\n');
     location.href='https://wa.me/919912688125?text='+encodeURIComponent(msg);
   });
