@@ -39,11 +39,11 @@ The experience combines pure-red branding, modern typography, responsive navigat
 - **Mobile-first experience** — responsive layouts, floating mobile navigation dock and a prominent booking action.
 - **Brand identity** — KR monogram, animated page loader, pure-red colour palette and self-hosted Manrope and DM Sans fonts.
 - **Booking enquiries** — required rental-type selection (no assumed default), dependent seating choices (5-, 7- or 12-seater), pickup location, destination, dates, passenger details, required customer name and validated mobile number formatted into a branded, mobile-readable WhatsApp message with a welcome greeting, emoji section headings, customer, rental and journey details, contact information and a courteous closing. The website does not store booking details.
-- **Local discovery** — service-specific landing pages, a dedicated route guide with real, credited photographs of nearby destinations, plus pilgrimage and long-distance journeys, FAQs, Google review highlights and an embedded Google Maps contact page.
+- **Local discovery** — service-specific landing pages, a dedicated route guide with real, credited photographs of nearby destinations, pilgrimage sites and outstation / interstate cities, FAQs, Google review highlights and an embedded Google Maps contact page.
 - **Search readiness** — unique page metadata, canonical URLs, Open Graph tags, business and service JSON-LD, XML sitemap and robots.txt.
 - **Lightweight delivery** — static HTML, CSS and JavaScript, optimised WebP photography, licensed local destination photographs, an authentic KR Tempo Traveller photograph and a web app manifest.
 
-Local destination photography is sourced from Wikimedia Commons under the individual CC BY-SA and CC0 licences. See [photo credits](https://kr-car-rentals-pdtr.momoit-technologies.workers.dev/routes-from-proddatur/#destination-photo-credits) for authors, original files and licence links.
+Destination photography is sourced from Wikimedia Commons under individual Creative Commons licences and public-domain dedications. See the [nearby destination](https://kr-car-rentals-pdtr.momoit-technologies.workers.dev/routes-from-proddatur/#destination-photo-credits), [pilgrimage](https://kr-car-rentals-pdtr.momoit-technologies.workers.dev/routes-from-proddatur/#pilgrimage-photo-credits) and [outstation](https://kr-car-rentals-pdtr.momoit-technologies.workers.dev/routes-from-proddatur/#outstation-photo-credits) photo credits for authors, original files and reuse terms.
 
 ## Technology stack
 
