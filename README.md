@@ -39,9 +39,11 @@ The experience combines pure-red branding, modern typography, responsive navigat
 - **Mobile-first experience** — responsive layouts, floating mobile navigation dock and a prominent booking action.
 - **Brand identity** — KR monogram, animated page loader, pure-red colour palette and self-hosted Manrope and DM Sans fonts.
 - **Booking enquiries** — rental selection, compatible vehicle seating (5, 7 or 12 seater), pickup location, destination, dates, passenger details, required customer name and validated mobile number formatted into a branded WhatsApp message with a welcome greeting, customer and journey sections, contact details and a courteous closing. The website does not store booking details.
-- **Local discovery** — service-specific landing pages, a dedicated route guide covering nearby destinations, pilgrimages and long-distance journeys, FAQs, Google review highlights and an embedded Google Maps contact page.
+- **Local discovery** — service-specific landing pages, a dedicated route guide with real, credited photographs of nearby destinations, plus pilgrimage and long-distance journeys, FAQs, Google review highlights and an embedded Google Maps contact page.
 - **Search readiness** — unique page metadata, canonical URLs, Open Graph tags, business and service JSON-LD, XML sitemap and robots.txt.
-- **Lightweight delivery** — static HTML, CSS and JavaScript, optimised WebP photography, an authentic KR Tempo Traveller photograph and a web app manifest.
+- **Lightweight delivery** — static HTML, CSS and JavaScript, optimised WebP photography, licensed local destination photographs, an authentic KR Tempo Traveller photograph and a web app manifest.
+
+Local destination photography is sourced from Wikimedia Commons under the individual CC BY-SA and CC0 licences. See [photo credits](https://kr-car-rentals-pdtr.momoit-technologies.workers.dev/routes-from-proddatur/#destination-photo-credits) for authors, original files and licence links.
 
 ## Technology stack
 
@@ -49,7 +51,7 @@ The experience combines pure-red branding, modern typography, responsive navigat
 | --- | --- |
 | Front end | Semantic HTML5, CSS3, vanilla JavaScript |
 | Typography | Manrope and DM Sans, self-hosted |
-| Media | WebP images, SVG brand assets |
+| Media | WebP and JPEG photography, SVG brand assets |
 | Hosting | Cloudflare Workers static assets |
 | Source control | GitHub, production branch `main` |
 | Integrations | WhatsApp enquiry links, click-to-call, Google Maps |
@@ -70,6 +72,7 @@ No backend, database or payment gateway is required for the current website.
 │   ├── kr-brand.svg                    # Brand monogram
 │   ├── icon-192.png / icon-512.png     # App icons
 │   ├── fonts/                         # Self-hosted fonts and licences
+│   ├── destinations/                  # Real destination photographs (credits on route guide)
 │   ├── self-drive-car-rental-proddatur/
 │   ├── car-with-driver-proddatur/
 │   ├── tempo-traveller-rental-proddatur/

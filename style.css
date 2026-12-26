@@ -730,3 +730,32 @@ h3{line-height:1.25;letter-spacing:-.028em}
 .booking-privacy svg{color:#b80000;width:15px;height:15px;flex:none;margin-top:1px}
 .form-submit:disabled{opacity:.6;cursor:not-allowed}
 @media(max-width:640px){.booking-trip legend{font-size:16px;margin-bottom:12px}.booking-customer{padding:15px 12px 13px;margin-top:20px}.booking-customer .form-grid{grid-template-columns:1fr;gap:12px}.booking-customer .field input{font-size:16px;min-height:50px;padding-inline:12px}.booking-customer .field>span{font-size:13px}.booking-privacy{margin-top:12px}.form-submit{margin-top:16px}}
+
+/* Authentic local destination photographs: equal image proportions and responsive cards. */
+.route-photo-card{padding:0;overflow:hidden;border-radius:20px;box-shadow:0 5px 18px #00000008}
+.destination-photo{position:relative;margin:0;aspect-ratio:16/9;overflow:hidden;background:#e9e5df;isolation:isolate}
+.destination-photo-media{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr);height:100%;width:100%}
+.destination-photo-media img{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:cover;object-position:center}
+#gandikota .destination-photo-media img{object-position:50% 28%}
+#pushpagiri .destination-photo-media img{object-position:50% 61%}
+.destination-photo-pair .destination-photo-media{grid-template-columns:minmax(0,40fr) minmax(0,60fr);gap:3px;background:#fff}
+.destination-photo-pair img:first-child{object-position:50% 43%}
+.destination-photo-pair img:last-child{object-position:45% 52%}
+.destination-photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:25px 14px 10px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff;font-size:12px;font-weight:650;letter-spacing:.005em;line-height:1.35;z-index:1}
+.destination-card-body{display:flex;flex-direction:column;flex:1;min-width:0;padding:20px}
+.destination-card-body>p{font-size:15px;line-height:1.58;margin-bottom:18px}
+.destination-card-body .route-card-top{justify-content:flex-start;margin-bottom:11px}
+.destination-card-body .route-kind{color:#b80000;text-align:left;font-size:12px;font-weight:750}
+.destination-card-body .route-origin{margin-bottom:6px}
+.route-photo-card{transition:box-shadow .2s,border-color .2s}
+.route-photo-card:hover{border-color:#e9c6c6;box-shadow:0 7px 24px #00000010}
+.destination-credits{margin-top:16px;font-size:12px;line-height:1.6;color:#666}
+.destination-credits summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:650;color:#454545}
+.destination-credits summary svg{width:15px;height:15px}
+.destination-credits[open] summary svg{transform:rotate(180deg)}
+.destination-credits p{margin:9px 0 4px}
+.destination-credits ul{list-style:disc;padding-left:20px;display:grid;gap:3px;margin:8px 0 0}
+.destination-credits a{text-decoration:underline;text-underline-offset:2px;color:#565656}
+@media(max-width:900px){.destination-card-body{padding:18px}}
+@media(max-width:640px){.route-photo-card{padding:0;border-radius:16px}.destination-card-body{padding:17px}.destination-card-body>p{font-size:14px;margin-bottom:14px}.destination-photo figcaption{font-size:11px;padding:23px 12px 9px}.destination-card-body .route-card-top{margin-bottom:10px}}
+@media(prefers-reduced-motion:reduce){.route-photo-card{transition:none}}
