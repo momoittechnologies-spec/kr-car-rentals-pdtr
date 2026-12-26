@@ -56,12 +56,37 @@ function updateCapacity(requested) {
   capacity.replaceChildren(...options.map(([value,label])=>new Option(label,value)));
   capacity.value = options.some(([value])=>value===current) ? current : options[0][0];
 }
+// Accept local Indian mobile numbers and explicit international country codes.
+function normalizeMobile(value) {
+  const clean = value.trim().replace(/[\s().-]/g,'');
+  if (/^[6-9]\d{9}$/.test(clean)) return '+91'+clean;
+  if (/^0[6-9]\d{9}$/.test(clean)) return '+91'+clean.slice(1);
+  if (/^91[6-9]\d{9}$/.test(clean)) return '+'+clean;
+  if (/^\+91[6-9]\d{9}$/.test(clean)) return clean;
+  if (!clean.startsWith('+91') && /^\+[1-9]\d{7,14}$/.test(clean)) return clean;
+  return '';
+}
 function preset(r,d,c) {
   if(r && rental && [...rental.options].some(option => option.value === r)) rental.value = r;
   if(d && dest) dest.value = d.slice(0,120);
   updateCapacity(c);
 }
 if(form) {
+  const customerName = get('customer-name'), mobile = get('customer-mobile'), mobileError = get('mobile-error');
+  function showMobileError(message) {
+    mobile.setCustomValidity(message);
+    if (message) mobile.setAttribute('aria-invalid','true');
+    else mobile.removeAttribute('aria-invalid');
+    mobileError.textContent = message;
+    mobileError.hidden = !message;
+  }
+  function validateMobile() {
+    const normalized = normalizeMobile(mobile.value);
+    showMobileError(normalized ? '' : 'Enter a valid mobile number, including country code if outside India.');
+    return normalized;
+  }
+  mobile.addEventListener('input',()=>showMobileError(''));
+  mobile.addEventListener('blur',()=>{ if (mobile.value.trim()) validateMobile(); });
   const qs = new URLSearchParams(location.search);
   preset(qs.get('rental'),qs.get('destination'),qs.get('capacity'));
   rental.addEventListener('change',()=>updateCapacity());
@@ -70,10 +95,14 @@ if(form) {
   form.addEventListener('submit',e=>{
     e.preventDefault();
     dateLimits();
-    if(!form.reportValidity())return;
+    const phone = validateMobile();
+    if(!form.reportValidity() || !phone)return;
+    const name = customerName.value.trim().replace(/\s+/g,' ');
     const count = get('passengers').value;
     const msg = [
       'Hello KR Car Rentals! Please share availability and a quote.',
+      'Customer name: '+name,
+      'Mobile: '+phone,
       'Rental: '+rental.value,
       'Vehicle seating: '+(capacity?.value || 'Please recommend a suitable vehicle'),
       'Pickup: '+get('place').value.trim(),
@@ -85,6 +114,7 @@ if(form) {
     ].filter(Boolean).join('\n');
     location.href='https://wa.me/919912688125?text='+encodeURIComponent(msg);
   });
+  get('booking-submit').disabled = false;
   document.querySelectorAll('[data-rental],[data-destination],[data-capacity]').forEach(a=>a.addEventListener('click',e=>{
     e.preventDefault();
     preset(a.dataset.rental,a.dataset.destination,a.dataset.capacity || (a.dataset.rental ? '' : undefined));
